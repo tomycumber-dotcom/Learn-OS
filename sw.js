@@ -1,5 +1,5 @@
 /* LEARN OS — Offline-First Service Worker (Cloudflare Pages / GitHub Ready) */
-const CACHE_NAME = 'learn-os-paper-v1';
+const CACHE_NAME = 'learn-os-paper-v2';
 const ASSETS = [
   './',
   './index.html',

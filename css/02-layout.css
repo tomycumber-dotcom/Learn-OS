@@ -252,3 +252,35 @@ body[data-motion="reduced"] .enter{animation:none}
   .me .t{display:none}
   .wallet .wchip:nth-child(n+3){display:none}
 }
+
+/* Two-view workspace */
+.view-switch{display:flex;align-items:center;gap:5px;flex:none}
+.view-tab{min-height:32px;padding:5px 12px;border:1px solid #D9DEE7;border-radius:6px;background:#fff;color:#344054;font:700 11px var(--font);white-space:nowrap;cursor:pointer;transition:background .12s,border-color .12s}
+.view-tab:hover{background:#F7F8FA;border-color:#BFC7D3}.view-tab.on{background:#F2F4F7;border-color:#AEB8C6;color:#182230}
+.home-side{display:flex;flex-direction:column;gap:var(--gap);width:var(--sbw);min-width:0;grid-column:1}
+.home-side .day-card{width:100%;min-height:0;aspect-ratio:1/1;padding:11px;display:flex;align-items:stretch;justify-content:center}
+.day-card .ts{width:100%;height:100%;display:flex;flex-direction:column;justify-content:space-between;gap:8px;min-width:0}
+.day-card #date{font-size:11px;line-height:1.5;color:var(--ink2)}.day-card #clock{font-size:13px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--ink)}
+.day-card .rings{display:flex;justify-content:center;align-items:center;gap:5px;flex-wrap:wrap}
+.home-side .side{position:sticky;top:calc(var(--topH) + var(--gap));width:100%;max-height:calc(100vh - var(--topH) - var(--gap) - 10px)}
+.main{grid-column:2;min-width:0}.view[hidden]{display:none!important}.home-view{min-width:0}
+.home-view #weekCard{height:calc(100vh - var(--topH) - 2 * var(--gap) - 18px);min-height:460px;display:flex;flex-direction:column}
+.home-view #weekCard .tscroll{flex:1;min-height:0;max-height:none}
+.analytics-view{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--gap);min-width:0}
+.analytics-view .hero .hin{grid-template-columns:minmax(0,1fr) minmax(290px,1.25fr)}
+.analytics-view .hin .mid{grid-column:auto;order:initial}.analytics-view .hin .strip{grid-column:1/-1}
+.analytics-view .row2{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}
+@media(max-width:1180px){.analytics-view .row2{grid-template-columns:1fr}}
+@media(max-width:960px){
+.shell{grid-template-columns:minmax(0,1fr);gap:10px}.home-side{grid-column:1;width:100%;display:flex;flex-direction:column;gap:8px}
+.home-side .day-card{aspect-ratio:auto;min-height:94px;padding:9px 12px}
+.day-card .ts{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px}.day-card .rings{grid-column:1/-1;justify-content:flex-start}
+.home-side .side{position:fixed;inset-block-start:calc(var(--topH) + 116px);inset-block-end:10px;inset-inline-start:0;width:min(310px,88vw);max-height:none;z-index:80;border-radius:0;transform:translateX(105%);transition:transform .22s var(--ez);box-shadow:var(--sh-lg)}
+.home-side .side.open{transform:translateX(0)}.main{grid-column:1}.home-view #weekCard{height:calc(100vh - var(--topH) - 145px);min-height:360px}
+.view-switch{gap:3px}.view-tab{padding-inline:8px;font-size:10px}
+}
+@media(max-width:680px){
+.analytics-view .hero .hin{grid-template-columns:1fr}.analytics-view .hin .mid{grid-column:1;order:-1}
+.analytics-view .hin .strip{grid-template-columns:1fr}.view-switch{order:4;margin-inline-start:auto}
+.home-view #weekCard{height:calc(100vh - var(--topH) - 140px);min-height:320px}
+}

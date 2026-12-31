@@ -78,7 +78,28 @@ if(ui.lastSec!==n.getSeconds()){ui.lastSec=n.getSeconds();
 $('#clock').innerHTML='<span>'+s[0]+'</span><span>'+s[1]+'</span><span class="c">:</span><span>'+s[2]+'</span><span>'+s[3]+'</span><span class="c">:</span><span>'+s[4]+'</span><span>'+s[5]+'</span>';
 tickCountdown(n.getTime());}
 var k=dk(n);if(ui.today!==k){ui.today=k;ensureFreezesApplied();$('#date').textContent=NF.full.format(n);render();}}
-function wire(){if(ui.wired)return;ui.wired=true;
+function setupViews(){
+var shell=$('.shell'),main=$('.main'),side=$('#side'),hero=$('#hero'),week=$('#weekCard'),range=$('.rangebar'),charts=$('.row2');
+if(!shell||!main||!side||!hero||!week||!range||!charts)return;
+var homeSide=document.createElement('div');homeSide.className='home-side';homeSide.id='homeSide';
+var dayCard=document.createElement('section');dayCard.className='card day-card';dayCard.id='dayCard';dayCard.setAttribute('aria-label','لوحة اليوم');
+var day=hero.querySelector('.hin > .col.ts');if(day)dayCard.appendChild(day);
+homeSide.appendChild(dayCard);homeSide.appendChild(side);shell.insertBefore(homeSide,main);
+var home=document.createElement('section');home.className='view home-view';home.id='homeView';home.appendChild(week);
+var analytics=document.createElement('section');analytics.className='view analytics-view';analytics.id='analyticsView';analytics.hidden=true;
+analytics.appendChild(hero);analytics.appendChild(range);analytics.appendChild(charts);main.appendChild(home);main.appendChild(analytics);
+var saved='table';try{saved=localStorage.getItem('learn-os-view')||'table';}catch(err){}
+ui.view=saved==='analytics'?'analytics':'table';switchView(ui.view,false);
+}
+function switchView(view,persist){
+ui.view=view==='analytics'?'analytics':'table';var analytics=ui.view==='analytics';
+$('#homeView').hidden=analytics;$('#analyticsView').hidden=!analytics;$('#homeSide').hidden=analytics;
+$('#tableViewBtn').classList.toggle('on',!analytics);$('#analyticsViewBtn').classList.toggle('on',analytics);
+$('#tableViewBtn').setAttribute('aria-current',analytics?'false':'page');$('#analyticsViewBtn').setAttribute('aria-current',analytics?'page':'false');
+if(persist){try{localStorage.setItem('learn-os-view',ui.view);}catch(err){}}
+requestAnimationFrame(function(){if(analytics)renderCharts(true);else sizeSquares();});
+}
+function wire(){if(ui.wired)return;ui.wired=true;setupViews();
 $('#brandMark').innerHTML=ic('space',18);$('#menuBtn').innerHTML=ic('menu',15);
 $('#vaultBtn').innerHTML=ic('crown',15);$('#setBtn').innerHTML=ic('gear',15);
 $('#sideIco').innerHTML=ic('space',13);$('#addSpace').innerHTML=ic('plus',12)+' مساحة';
@@ -86,6 +107,7 @@ $('#expBtn').innerHTML=ic('down',12)+' تصدير';$('#impBtn').innerHTML=ic('up
 $('#trIco').innerHTML=ic('chart',13);$('#lnIco').innerHTML=ic('trend',13);$('#dnIco').innerHTML=ic('pie',13);$('#tbIco').innerHTML=ic('cal',13);
 $('#cdIco').innerHTML=ic('hour',12);$('#cdEdit').innerHTML=ic('edit',11);
 $('#tLbl').innerHTML=ic('timer',12)+' مؤقّت';$('#tPause').innerHTML=ic('pause',12);$('#tReset').innerHTML=ic('reset',12);
+$('#tableViewBtn').addEventListener('click',function(){switchView('table',true);});$('#analyticsViewBtn').addEventListener('click',function(){switchView('analytics',true);});
 $('#menuBtn').addEventListener('click',function(){$('#side').classList.toggle('open');$('#sscrim').classList.toggle('on',$('#side').classList.contains('open'));});
 $('#sscrim').addEventListener('click',function(){$('#side').classList.remove('open');$('#sscrim').classList.remove('on');});
 $('#soundBtn').addEventListener('click',function(){S.settings.sound=!S.settings.sound;save();renderTop();syncMedia();
