@@ -267,7 +267,7 @@ var lp=S.settings.lastPick[id]||{};
 setSlot(k,id,idx,{t:md.id,ch:lp.ch||null,ls:lp.ls||null});stampSq(k,id,idx,md.xp);
 S.settings.lastPick[id]={t:md.id,ch:lp.ch||null,ls:lp.ls||null};
 addXP('square',id,md.xp,'مربع '+md.name+' (سريع)');
-el.style.setProperty('--m',md.color);el.classList.add('f');
+el.style.setProperty('--sqc',md.color);el.style.setProperty('--m',md.color);el.classList.add('f');
 el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop');
 el.title=md.name+' · 15د';
 if(!hudT)hudT=requestAnimationFrame(function(){hudT=0;renderLight();});
