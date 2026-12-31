@@ -284,3 +284,4 @@ body[data-motion="reduced"] .enter{animation:none}
 .analytics-view .hin .strip{grid-template-columns:1fr}.view-switch{order:4;margin-inline-start:auto}
 .home-view #weekCard{height:calc(100vh - var(--topH) - 140px);min-height:320px}
 }
+.home-side[hidden]{display:none!important}
