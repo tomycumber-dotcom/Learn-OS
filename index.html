@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#FFFFFF">
+  <meta name="description" content="LEARN OS — فضاء التعلّم الشخصي بأسلوب جدولي مكتبي بسيط يعمل بدون إنترنت">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="LEARN OS">
+  <title>LEARN OS — فضاء التعلّم الشخصي</title>
+
+  <!-- Icons & PWA Manifest -->
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="./assets/icons/icon.svg">
+  <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png">
+
+  <!-- Optional Cairo Arabic Font (falls back cleanly offline) -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cairo@5.0.13/400.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cairo@5.0.13/700.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cairo@5.0.13/800.css">
+
+  <!-- Modular Office Paper Stylesheets -->
+  <link rel="stylesheet" href="./css/01-base.css">
+  <link rel="stylesheet" href="./css/02-layout.css">
+  <link rel="stylesheet" href="./css/03-components.css">
+  <link rel="stylesheet" href="./css/04-table-charts.css">
+  <link rel="stylesheet" href="./css/05-modals.css">
+</head>
+<body data-motion="reduced">
+<canvas id="amb" aria-hidden="true"></canvas>
+<div id="veil" aria-hidden="true"></div>
+<header class="top">
+  <button class="ib menu" id="menuBtn" aria-label="القائمة"></button>
+  <div class="brand"><span class="mark" id="brandMark"></span><span><b>LEARN OS</b><i>فضاء التعلّم الشخصي</i></span></div>
+  <div class="txp"><div class="r"><span id="tTitle">مبتدئ</span><b id="tLvl">م1</b><span id="tXp">0 XP</span><span class="nx" id="tNext">—</span></div><div class="bar"><span id="tBar" style="width:0%"></span></div></div>
+  <div class="wallet" id="wallet"></div>
+  <div class="acts">
+    <button class="ib on" id="soundBtn" title="الصوت"></button>
+    <button class="ib nb" id="revBtn" title="المراجعة المتباعدة (SM-2)"></button>
+    <button class="ib nb" id="taskBtn" title="المهام اليومية"></button>
+    <button class="ib" id="cmdBtn" title="لوحة الأوامر (Ctrl+K)"></button>
+    <button class="ib" id="vaultBtn" title="خزينة المكافآت"></button>
+    <button class="ib" id="setBtn" title="الإعدادات"></button>
+    <button class="me" id="meBtn"><span class="bn" id="meBn"></span><span id="meAv"></span><span class="t"><b id="meName">متعلّم</b><i id="meTitle">مبتدئ</i></span></button>
+  </div>
+</header>
+<div class="sscrim" id="sscrim"></div>
+<div class="shell">
+  <aside class="card side" id="side">
+    <div class="hd">
+      <div class="ht"><span class="chip" id="sideIco"></span><h2>مساحات التعلّم</h2><span style="font-size:8.5px;color:var(--ink3)" id="spCount">0</span><button class="btn cy sm" id="addSpace"></button></div>
+      <input class="inp" id="q" type="search" placeholder="ابحث في المساحات والمواد والدروس…" autocomplete="off" style="height:34px">
+      <div class="filters" id="typeF"></div>
+      <div class="filters" style="margin-top:6px">
+        <select class="sel xs" id="sortS" style="flex:1"><option value="manual">الترتيب: يدوي</option><option value="name">الاسم</option><option value="progress">تقدّم اليوم</option><option value="hours">ساعات الدراسة</option></select>
+        <select class="sel xs" id="statusS" style="flex:1"><option value="all">كل الحالات</option><option value="active">نشطة</option><option value="paused">متوقفة</option><option value="done">مكتملة</option></select>
+      </div>
+    </div>
+    <div class="list" id="spaceList"></div>
+    <div class="ft"><button class="btn gh sm" id="expBtn"></button><button class="btn gh sm" id="impBtn"></button></div>
+  </aside>
+  <main class="main">
+    <section class="card hero enter" id="hero" style="--d:.04s">
+      <div class="hbg" aria-hidden="true"><canvas id="scene"></canvas><video id="hv" loop playsinline hidden></video><div class="hsc"></div></div>
+      <div class="hin">
+        <div class="col ts">
+          <div><div class="lbl">لوحة اليوم</div><div id="date">—</div><div style="display:flex;align-items:center;gap:6px"><span id="clock"></span><span class="live"></span></div></div>
+          <div class="rings" id="rings"></div>
+        </div>
+        <div class="mid">
+          <div class="media">
+            <button class="mb" id="vidBtn" title="فيديو خلفية"></button>
+            <button class="mb" id="audBtn" title="موسيقى خلفية"></button>
+            <span class="sep" id="sep1" hidden></span>
+            <button class="mb" id="vidAud" hidden title="صوت الفيديو"></button>
+            <button class="mb dg" id="vidClr" hidden title="إزالة الفيديو"></button>
+            <span class="sep" id="sep2" hidden></span>
+            <button class="mb" id="musPlay" hidden title="تشغيل/إيقاف الموسيقى"></button>
+            <button class="mb dg" id="musClr" hidden title="إزالة الموسيقى"></button>
+          </div>
+        </div>
+        <div class="col ts">
+          <div class="cd" id="cdCard">
+            <div class="cdt"><span class="cdi" id="cdIco"></span><span class="cdm"><i>الوقت المتبقّي حتى</i><b id="cdName">—</b></span><button class="ib" id="cdEdit" style="width:20px;height:20px" title="إدارة المواعيد"></button></div>
+            <div class="cdg" id="cdBoxes">
+              <div class="cdc"><b id="cdD">0</b><i>يوم</i></div><span class="cds">:</span>
+              <div class="cdc"><b id="cdH">00</b><i>ساعة</i></div><span class="cds">:</span>
+              <div class="cdc"><b id="cdM">00</b><i>دقيقة</i></div><span class="cds">:</span>
+              <div class="cdc"><b id="cdS">00</b><i>ثانية</i></div>
+            </div>
+            <div class="cdf" id="cdFoot"><span class="dt" id="cdDate"></span><span class="tag cdlink" id="cdLink" hidden></span><span class="cdp"><span id="cdProg" style="width:0%"></span></span></div>
+            <div id="cdEmpty" hidden style="display:flex;align-items:center;gap:7px"><span style="flex:1;font-size:9px">لا مواعيد قريبة — أضف موعداً ليبدأ العدّ التنازلي.</span><button class="btn cy xs" id="cdAdd">موعد</button></div>
+          </div>
+          <div class="timer">
+            <div class="tt"><b id="tLbl">مؤقّت</b><span id="tTime">25:00</span><span class="tc"><button class="btn cy xs" id="tStart">ابدأ</button><button class="btn gh xs i" id="tPause" disabled></button><button class="btn gh xs i" id="tReset"></button><button class="btn cy xs" id="tEnd" hidden>إنهاء وتسجيل</button><button class="btn gh xs i" id="tBell" title="إشعار عند انتهاء الجلسة"></button></span></div>
+            <div class="bar"><span id="tProg" style="width:0%"></span></div>
+            <div class="tkind" id="tKind"><button data-tk="down" class="on">عدّ تنازلي</button><button data-tk="pomo">بومودورو</button><button data-tk="stop">ساعة إيقاف</button></div>
+            <div class="tsel"><select class="sel xs" id="tSub"></select><select class="sel xs" id="tMode"></select></div>
+            <div class="tsel"><select class="sel xs" id="tCh" title="الفصل"></select><select class="sel xs" id="tLs" title="الدرس"></select></div>
+            <div class="tmin"><span class="step"><button data-step="-5">−</button><input id="tMin" type="number" min="1" max="480" value="25"><button data-step="5">+</button></span><span class="tcyc" hidden><label>دورات</label><input id="tCyc" type="number" min="2" max="8" value="4"></span><span class="hint" id="tHint"></span></div>
+          </div>
+        </div>
+        <div class="strip">
+          <div class="gam" id="gam"></div>
+          <div class="mis"><div class="mtabs" id="mTabs"><button class="mt on" data-mt="daily">يومية</button><button class="mt" data-mt="weekly">أسبوعية</button><button class="mt" data-mt="monthly">شهرية</button></div><div class="mlane" id="mGrid"></div></div>
+        </div>
+      </div>
+    </section>
+    <div class="rangebar enter" style="--d:.1s"><span class="rb-l">نطاق القراءة</span><div class="seg" id="rangeSeg"><button data-rg="week" class="on">أسبوعي</button><button data-rg="month">شهري · 30 يوم</button><button data-rg="quarter">ربع سنوي · 90 يوم</button></div><span class="tag" id="rangeLbl">—</span></div>
+    <section class="row2">
+      <div class="card col enter" id="trackCard" style="--d:.12s">
+        <div class="ph"><span class="chip" id="trIco"></span><h3>لوحة التتبع</h3><button class="btn gh xs" id="trBack" hidden></button><span class="tag" id="trDim">المواد × الأيام</span><span class="tag wk" id="wk1">—</span><div class="sp2" id="trLegend"></div></div>
+        <div class="ins" id="trIns"></div>
+        <div class="chart" id="barChart"><div class="void" id="barVoid" hidden><span>لا مربعات في هذا الأسبوع</span></div></div>
+      </div>
+      <div class="stack">
+        <div class="card col enter" id="pathCard" style="--d:.18s">
+          <div class="ph"><span class="chip" id="lnIco"></span><h3>لوحة المسارات</h3><div class="seg" id="pathSeg"><button data-pm="subjects" class="on">المواد</button><button data-pm="spaces">المساحات</button></div><span class="tag wk" id="wk2">—</span></div>
+          <div class="ins" id="lnLegend"></div>
+          <div class="chart" id="lineChart"><div class="void" id="lineVoid" hidden><span>لا بيانات في هذا الأسبوع</span></div></div>
+        </div>
+        <div class="card col enter" id="shareCard" style="--d:.24s">
+          <div class="ph"><span class="chip" id="dnIco"></span><h3>لوحة حصص المواد</h3><span class="tag wk" id="wk3">—</span></div>
+          <div class="mini"><div class="dz" id="donut"></div><div class="dleg" id="dLeg"></div></div>
+        </div>
+      </div>
+    </section>
+    <section class="card col enter" id="weekCard" style="--d:.3s">
+      <div class="th"><span class="chip" id="tbIco"></span><h3 style="font-size:12px;font-weight:800">الجدول الأسبوعي</h3><span class="tag">مصدر كل القراءات</span><div class="wk" id="wkNav"></div><span class="rw" id="stkChip" hidden></span><button class="btn gh xs brush-toggle" id="brushBtn"></button><span class="tag" style="margin-inline-start:auto">اسحب للتلوين · زر أيمن يمسح</span></div>
+      <div class="tscroll"><div class="grid" id="grid"></div></div>
+    </section>
+  </main>
+</div>
+<audio id="bgm" loop preload="auto"></audio>
+<div class="cmdlayer" id="cmdLayer" hidden><div class="cmdscrim"></div><div class="cmdbox"><input class="inp" id="cmdQ" placeholder="اكتب أمراً أو ابحث عن مساحة / مادة / فصل / درس…" autocomplete="off"><div class="cmdlist" id="cmdList"></div><div class="cmdfoot"><span>↑↓ تنقّل</span><span>Enter تنفيذ</span><span>Esc إغلاق</span></div></div></div>
+<div class="layer" id="modalLayer"></div>
+<div id="popLayer"></div>
+<div id="toasts" aria-live="polite"></div>
+<div id="tip" role="tooltip"></div>
+<div id="brush"></div>
+<canvas id="cf" aria-hidden="true"></canvas>
+<input type="file" id="fileIn" accept=".json,.zip,application/json,application/zip" hidden>
+<input type="file" id="vidIn" accept="video/*" hidden>
+<input type="file" id="audIn" accept="audio/*" hidden>
+<input type="file" id="avIn" accept="image/*" hidden>
+<div class="sr" id="live" aria-live="polite"></div>
+
+  <!-- Modular JavaScript (Strict Load Order) -->
+  <script src="./js/01-core.js"></script>
+  <script src="./js/02-state-storage.js"></script>
+  <script src="./js/03-render-ui.js"></script>
+  <script src="./js/04-modals-features.js"></script>
+  <script src="./js/05-media-scene.js"></script>
+  <script src="./js/06-tools-advanced.js"></script>
+  <script src="./js/07-events-boot.js"></script>
+</body>
+</html>
