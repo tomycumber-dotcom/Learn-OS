@@ -1,1 +1,121 @@
+/* ==========================================================================
+   LEARN OS — 01 Base: White Office Paper / Spreadsheet Tokens & Reset
+   ========================================================================== */
+:root{
+  /* Paper & Desk Surfaces */
+  --desk:#F2F3F5;
+  --paper:#FFFFFF;
+  --paper-alt:#F8F9FB;
+  --paper-head:#F4F6F9;
+  --paper-hover:#F1F5F9;
 
+  /* Ink Colors */
+  --ink:#181C24;
+  --ink2:#4B5563;
+  --ink3:#7C8594;
+
+  /* Crisp Hairline Borders */
+  --line:#DFE3EA;
+  --line2:#ECEFF4;
+  --line-strong:#C4CCD8;
+
+  /* Office Accents */
+  --accent:#2563EB;
+  --accent-soft:#EFF6FF;
+  --accent-ink:#1D4ED8;
+  --ok:#059669;
+  --ok-soft:#ECFDF5;
+  --warn:#B45309;
+  --warn-soft:#FFFBEB;
+  --danger:#DC2626;
+  --danger-soft:#FEF2F2;
+  --info:#0284C7;
+  --info-soft:#F0F9FF;
+
+  /* Legacy Variable Aliases (for JS compatibility) */
+  --deep:#F2F3F5;
+  --royal:#2563EB;
+  --electric:#2563EB;
+  --cyan:#0284C7;
+  --ice:#E0F2FE;
+  --violet:#6D28D9;
+  --magenta:#BE185D;
+  --amber:#B45309;
+  --emerald:#059669;
+  --opal:#9D174D;
+  --bronze:#92400E;
+  --pearl:#E2E8F0;
+  --scrim:rgba(15,23,42,.38);
+
+  /* Typography & Geometry */
+  --font:"Cairo","IBM Plex Sans Arabic","Segoe UI",Tahoma,system-ui,sans-serif;
+  --mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  --r1:10px;
+  --r2:7px;
+  --r3:5px;
+  --gap:14px;
+  --topH:56px;
+  --sbw:292px;
+  --heroH:auto;
+  --readH:310px;
+  --tableMin:280px;
+  --sh:0 1px 3px rgba(15,23,42,.05),0 1px 2px rgba(15,23,42,.03);
+  --sh-lg:0 16px 40px rgba(15,23,42,.12),0 4px 12px rgba(15,23,42,.06);
+  --ez:cubic-bezier(.22,.85,.28,1);
+}
+
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+[hidden]{display:none!important}
+
+/* Zero visible scrollbars everywhere while keeping scrolling smooth */
+html,body,*{
+  scrollbar-width:none;
+  -ms-overflow-style:none;
+}
+*::-webkit-scrollbar{width:0;height:0;display:none}
+
+html{
+  scroll-behavior:smooth;
+  background:var(--desk);
+}
+body{
+  font-family:var(--font);
+  background:var(--desk);
+  color:var(--ink);
+  font-size:13px;
+  line-height:1.55;
+  min-height:100vh;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  /* Subtle graph paper desk texture */
+  background-image:
+    linear-gradient(to right,rgba(24,28,36,.028) 1px,transparent 1px),
+    linear-gradient(to bottom,rgba(24,28,36,.028) 1px,transparent 1px);
+  background-size:28px 28px;
+}
+
+button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
+button{background:none;border:none;cursor:pointer}
+b,strong{font-weight:700}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+
+::selection{background:#DBEAFE;color:#1E3A8A}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:var(--r3)}
+
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* Keep backdrop layers flat & invisible on paper mode */
+#amb,#veil{display:none!important}
+
+/* Minimal SVG icon sizing */
+svg.ic,button svg,.chip svg,.cdi svg{display:block;flex:none}
+
+/* Print as crisp physical paper sheet */
+@media print{
+  body{background:#fff!important;background-image:none!important}
+  .top,.side,.rangebar,#hero,#toasts,#tip,#brush,.layer,.cmdlayer,#popLayer,.brush-toggle,#wkNav,.ft{display:none!important}
+  .shell{display:block!important;padding:0!important;margin:0!important}
+  .card{box-shadow:none!important;border:1px solid #cbd5e1!important;break-inside:avoid}
+  #weekCard{border:none!important}
+}

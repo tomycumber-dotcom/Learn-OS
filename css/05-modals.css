@@ -1,0 +1,303 @@
+/* ==========================================================================
+   LEARN OS — 05 Modals, Popovers, Command Palette, Toasts, Profile & Vault
+   ========================================================================== */
+.layer{
+  position:fixed;inset:0;z-index:100;
+  display:none;
+  align-items:center;justify-content:center;
+  padding:16px;
+}
+.layer.on{display:flex}
+.scrim{
+  position:absolute;inset:0;
+  background:var(--scrim);
+}
+.modal{
+  position:relative;z-index:2;
+  width:min(680px,96vw);
+  max-height:90vh;
+  display:flex;flex-direction:column;
+  background:var(--paper);
+  border:1px solid var(--line-strong);
+  border-radius:var(--r1);
+  box-shadow:var(--sh-lg);
+  overflow:hidden;
+}
+.modal.wide{width:min(900px,96vw)}
+.modal.sm{width:min(440px,94vw)}
+.mh{
+  display:flex;align-items:center;gap:9px;
+  padding:13px 16px;
+  background:var(--paper-head);
+  border-bottom:1px solid var(--line);
+}
+.mh h3,.mh h2{font-size:13.5px;font-weight:800;color:var(--ink);flex:1}
+.mbd,.mb{
+  padding:16px;
+  overflow-y:auto;
+  flex:1;
+}
+.modal .mb{width:auto;height:auto;border:none;background:transparent;display:block}
+.mft,.mf{
+  display:flex;align-items:center;justify-content:flex-end;gap:8px;
+  padding:11px 16px;
+  background:var(--paper-head);
+  border-top:1px solid var(--line);
+}
+
+/* Form Layout inside Modals */
+.fg{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}
+.fg label{font-size:11px;font-weight:700;color:var(--ink2)}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:560px){.frow{grid-template-columns:1fr}}
+
+/* Icon & Color Pickers */
+.icog{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(38px,1fr));
+  gap:5px;
+  max-height:172px;
+  overflow-y:auto;
+  padding:8px;
+  border:1px solid var(--line);
+  border-radius:var(--r2);
+  background:var(--paper-alt);
+  mask-image:linear-gradient(to bottom,#000 84%,transparent 100%);
+  -webkit-mask-image:linear-gradient(to bottom,#000 84%,transparent 100%);
+}
+.icob{
+  height:34px;border-radius:var(--r3);
+  border:1px solid var(--line);
+  background:var(--paper);
+  color:var(--ink2);
+  display:grid;place-items:center;
+}
+.icob:hover{border-color:var(--ink);color:var(--ink)}
+.icob.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-ink)}
+.icob svg{width:16px;height:16px}
+
+.sws{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
+.sw{
+  width:24px;height:24px;border-radius:5px;
+  border:2px solid #fff;
+  box-shadow:0 0 0 1px var(--line-strong);
+  cursor:pointer;
+}
+.sw.on{box-shadow:0 0 0 2px var(--ink)}
+.cp-row{display:flex;align-items:center;gap:8px}
+.cp-row input[type="color"]{
+  width:38px;height:34px;padding:2px;
+  border:1px solid var(--line);border-radius:var(--r2);
+  background:var(--paper);cursor:pointer;
+}
+.cp-row .inp{direction:ltr;text-align:left;font-family:var(--mono)}
+
+/* Popovers (Square Study Mode Picker) */
+#popLayer{position:fixed;inset:0;z-index:110;pointer-events:none}
+.pop{
+  position:fixed;
+  pointer-events:auto;
+  min-width:210px;max-width:300px;
+  background:var(--paper);
+  border:1px solid var(--line-strong);
+  border-radius:var(--r2);
+  box-shadow:var(--sh-lg);
+  padding:10px;
+}
+.mbtn{
+  display:flex;align-items:center;gap:7px;
+  width:100%;padding:6px 8px;
+  border:1px solid var(--line);
+  border-radius:var(--r3);
+  background:var(--paper-alt);
+  color:var(--ink);
+  font-size:11px;font-weight:700;
+  margin-bottom:4px;
+  text-align:right;
+}
+.mbtn:hover{background:var(--paper-hover);border-color:var(--line-strong)}
+.mbtn.on{background:var(--accent-soft);border-color:#93C5FD;color:var(--accent-ink)}
+.mbtn .md{width:9px;height:9px;border-radius:2px;flex:none}
+.mbtn .xp{margin-inline-start:auto;font-size:9.5px;color:var(--ink3)}
+
+/* Command Palette (Ctrl+K) */
+.cmdlayer{position:fixed;inset:0;z-index:140;display:flex;align-items:flex-start;justify-content:center;padding-top:12vh}
+.cmdscrim{position:absolute;inset:0;background:var(--scrim)}
+.cmdbox{
+  position:relative;z-index:2;
+  width:min(560px,94vw);
+  background:var(--paper);
+  border:1px solid var(--line-strong);
+  border-radius:var(--r1);
+  box-shadow:var(--sh-lg);
+  overflow:hidden;
+}
+.cmdbox .inp{border:none;border-bottom:1px solid var(--line);border-radius:0;height:44px;font-size:13px;padding:0 14px}
+.cmdlist{max-height:320px;overflow-y:auto;padding:6px}
+.cmdit{
+  display:flex;align-items:center;gap:9px;
+  width:100%;padding:8px 10px;
+  border-radius:var(--r3);
+  text-align:right;
+  color:var(--ink);
+}
+.cmdit:hover,.cmdit.on{background:var(--accent-soft);color:var(--accent-ink)}
+.cmdit i{font-style:normal;font-size:10px;color:var(--ink3);margin-inline-start:auto}
+.cmdfoot{
+  display:flex;gap:14px;padding:8px 12px;
+  background:var(--paper-head);
+  border-top:1px solid var(--line);
+  font-size:10px;color:var(--ink3);
+}
+
+/* Toasts */
+#toasts{
+  position:fixed;inset-block-end:16px;inset-inline-start:16px;
+  z-index:160;display:flex;flex-direction:column;gap:7px;pointer-events:none;
+}
+.toast{
+  pointer-events:auto;
+  display:flex;align-items:center;gap:8px;
+  padding:9px 13px;
+  background:var(--ink);
+  color:#FFFFFF;
+  border-radius:var(--r2);
+  box-shadow:var(--sh-lg);
+  font-size:11.5px;font-weight:700;
+  max-width:340px;
+}
+.toast.ok{background:#065F46}
+.toast.err,.toast.danger{background:#991B1B}
+.toast.warn{background:#92400E}
+.toast .ua{
+  margin-inline-start:auto;
+  padding:2px 7px;border-radius:4px;
+  background:rgba(255,255,255,.18);color:#fff;font-size:10.5px;
+}
+
+/* Tooltip */
+#tip{
+  position:fixed;z-index:170;pointer-events:none;opacity:0;
+  padding:5px 9px;border-radius:var(--r3);
+  background:var(--ink);color:#fff;
+  font-size:10.5px;font-weight:600;
+  box-shadow:var(--sh-lg);
+  max-width:260px;
+  transition:opacity .1s;
+}
+#tip.on{opacity:1}
+
+/* Drag Brush Indicator */
+#brush{
+  position:fixed;z-index:150;pointer-events:none;display:none;
+  width:14px;height:14px;border-radius:3px;
+  border:2px solid var(--ink);
+  box-shadow:0 2px 6px rgba(15,23,42,.2);
+}
+
+/* Confetti Canvas */
+#cf{position:fixed;inset:0;z-index:180;pointer-events:none}
+
+/* Markdown Preview & Resources */
+.mdv{
+  border:1px solid var(--line);
+  border-radius:var(--r2);
+  padding:10px 12px;
+  background:var(--paper-alt);
+  font-size:12px;line-height:1.7;color:var(--ink);
+}
+.mdv h1,.mdv h2,.mdv h3{margin:8px 0 4px;font-size:13px;color:var(--ink)}
+.mdv ul{padding-inline-start:18px;margin:4px 0}
+.mdv code{background:#E5E7EB;padding:1px 5px;border-radius:3px;font-family:var(--mono);font-size:11px}
+
+/* Profile, Vault, Shop & Tabs */
+.tabs,.vtabs,.ptabs{
+  display:flex;gap:4px;flex-wrap:wrap;
+  padding-bottom:10px;margin-bottom:12px;
+  border-bottom:1px solid var(--line);
+}
+.tab,.vtab{
+  padding:5px 11px;border-radius:var(--r3);
+  font-size:11px;font-weight:700;color:var(--ink2);
+  border:1px solid transparent;
+}
+.tab:hover,.vtab:hover{background:var(--paper-hover);color:var(--ink)}
+.tab.on,.vtab.on{background:var(--ink);color:#fff}
+
+.vgrid,.cards,.badges,.sgrid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(175px,1fr));
+  gap:10px;
+}
+.vcard,.pcard,.bcard,.scard,.trow,.evrow,.fcard{
+  border:1px solid var(--line);
+  border-radius:var(--r2);
+  padding:10px;
+  background:var(--paper);
+}
+.vcard:hover,.pcard:hover{border-color:var(--line-strong)}
+
+/* Tasks & Events Rows */
+.trow,.evrow{
+  display:flex;align-items:center;gap:8px;
+  margin-bottom:6px;
+}
+.trow.done span.tt{text-decoration:line-through;color:var(--ink3)}
+
+/* Mode Row in modesModal */
+.mdrow{
+  display:flex;align-items:center;gap:8px;
+  padding:7px 9px;
+  border:1px solid var(--line);
+  border-radius:var(--r2);
+  background:var(--paper-alt);
+  margin-bottom:6px;
+}
+.mdrow input[type="color"]{width:30px;height:26px;padding:1px;border:1px solid var(--line);border-radius:4px;background:#fff;cursor:pointer}
+
+/* Storage Box in Settings */
+.stbox{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(120px,1fr));
+  gap:8px;
+  padding:10px;
+  border:1px solid var(--line);
+  border-radius:var(--r2);
+  background:var(--paper-alt);
+  margin-top:8px;
+}
+.stbox div b{display:block;font-size:13px;color:var(--ink)}
+.stbox div i{display:block;font-style:normal;font-size:10px;color:var(--ink3)}
+
+/* Detail Chapters / Lessons */
+.ch{
+  border:1px solid var(--line);
+  border-radius:var(--r2);
+  margin-bottom:8px;
+  overflow:hidden;
+}
+.chh{
+  display:flex;align-items:center;gap:8px;
+  padding:8px 10px;
+  background:var(--paper-head);
+  border-bottom:1px solid var(--line2);
+}
+.ls{
+  display:flex;align-items:center;gap:8px;
+  padding:7px 10px;
+  border-bottom:1px solid var(--line2);
+}
+.ls:last-child{border-bottom:none}
+.ls:hover{background:var(--paper-hover)}
+
+/* SM-2 Review Card */
+.rvbox{
+  border:1px solid var(--line-strong);
+  border-radius:var(--r1);
+  padding:18px;
+  background:var(--paper-alt);
+  text-align:center;
+  margin-bottom:12px;
+}
+.rvgrades{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+@media (max-width:480px){.rvgrades{grid-template-columns:repeat(2,1fr)}}

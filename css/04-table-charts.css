@@ -1,0 +1,168 @@
+/* ==========================================================================
+   LEARN OS — 04 Office Spreadsheet Weekly Table & Crisp Ledger Charts
+   ========================================================================== */
+/* Week Navigation */
+.wk{display:inline-flex;align-items:center;gap:4px}
+.wk .ib{width:26px;height:26px;border:1px solid var(--line);background:var(--paper);border-radius:var(--r3)}
+.wk .wl{font-size:11px;font-weight:700;color:var(--ink);padding:0 6px;font-variant-numeric:tabular-nums}
+
+/* Authentic Spreadsheet Paper Grid */
+.grid{
+  display:grid;
+  width:100%;
+  min-width:720px;
+  border-top:1px solid var(--line);
+  background:var(--paper);
+}
+.gh{
+  position:sticky;top:0;z-index:5;
+  padding:8px 6px;
+  background:var(--paper-head);
+  border-bottom:2px solid var(--line-strong);
+  border-inline-end:1px solid var(--line);
+  text-align:center;
+  font-size:11px;font-weight:700;color:var(--ink2);
+}
+.gh.sub-h{
+  inset-inline-start:0;z-index:7;
+  text-align:right;padding-inline:12px;
+}
+.gh.today{
+  background:var(--accent-soft);
+  color:var(--accent-ink);
+  border-bottom-color:var(--accent);
+}
+.gh b{display:block;font-size:11px;color:var(--ink)}
+.gh i{display:block;font-style:normal;font-size:9.5px;color:var(--ink3);font-weight:600}
+.gh .frz{color:#0284C7;margin-inline-start:3px}
+
+/* Subject Row Header (Sticky Ledger Column) */
+.grh{
+  position:sticky;inset-inline-start:0;z-index:4;
+  display:flex;align-items:center;gap:7px;
+  padding:8px 10px;
+  background:var(--paper);
+  border-bottom:1px solid var(--line);
+  border-inline-end:1px solid var(--line-strong);
+  min-width:170px;
+}
+.grh .dot{width:8px;height:8px;border-radius:2px;flex:none}
+.grh .nm{flex:1;min-width:0}
+.grh .nm b{display:block;font-size:11.5px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+.grh .nm b:hover{color:var(--accent)}
+.grh .nm i{display:block;font-style:normal;font-size:9.5px;color:var(--ink3);font-variant-numeric:tabular-nums}
+
+/* Day Cell */
+.gc{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:6px 5px;
+  border-bottom:1px solid var(--line);
+  border-inline-end:1px solid var(--line2);
+  background:var(--paper);
+  min-height:48px;
+}
+.gc.today{background:#F5F9FF}
+.gc.wknd{background:#FAFAFB}
+.gc.frz{background:#F0F9FF}
+.sqs{
+  display:grid;
+  gap:4px;
+  align-items:center;
+  justify-items:center;
+}
+.sq{
+  width:var(--sq,18px);
+  height:var(--sq,18px);
+  border-radius:4px;
+  border:1px solid var(--line-strong);
+  background:var(--paper);
+  cursor:pointer;
+  transition:transform .08s,border-color .12s,background .12s;
+  position:relative;
+}
+.sq:hover{border-color:var(--ink);transform:scale(1.06)}
+.sq.on{
+  border-color:transparent;
+  box-shadow:inset 0 0 0 1px rgba(15,23,42,.12);
+}
+.sq.x{
+  border-style:dashed;
+  border-color:var(--accent);
+  background:var(--accent-soft);
+}
+.sq.x.on{border-style:dashed;border-color:rgba(15,23,42,.35)}
+
+/* Totals / Summary Row & Column */
+.gtot{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:6px 6px;
+  background:var(--paper-alt);
+  border-bottom:1px solid var(--line);
+  font-size:10.5px;font-weight:700;color:var(--ink);
+  font-variant-numeric:tabular-nums;
+}
+.gtot i{font-style:normal;font-size:9.5px;color:var(--ink3);font-weight:600}
+
+/* Charts Panels */
+.ins{
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  margin-bottom:8px;
+  font-size:10.5px;color:var(--ink2);
+}
+.ins .stat{
+  padding:3px 8px;
+  border:1px solid var(--line);
+  border-radius:4px;
+  background:var(--paper-alt);
+  font-variant-numeric:tabular-nums;
+}
+.ins .stat b{color:var(--ink)}
+.chart{
+  position:relative;
+  flex:1;
+  min-height:210px;
+  width:100%;
+  display:flex;
+  align-items:stretch;
+}
+.chart svg{width:100%;height:100%;display:block}
+.chart text{font-family:var(--font);fill:var(--ink2)}
+.void{
+  position:absolute;inset:0;
+  display:grid;place-items:center;
+  font-size:11.5px;color:var(--ink3);
+  background:var(--paper-alt);
+  border:1px dashed var(--line-strong);
+  border-radius:var(--r2);
+}
+
+/* Donut / Share Card */
+.mini{
+  display:grid;
+  grid-template-columns:140px minmax(0,1fr);
+  gap:14px;
+  align-items:center;
+}
+.dz{width:140px;height:140px;position:relative;display:grid;place-items:center;margin:0 auto}
+.dleg{display:flex;flex-direction:column;gap:6px;min-width:0}
+.dleg .row,.dli{
+  display:flex;align-items:center;gap:7px;
+  font-size:11px;color:var(--ink2);
+  padding-bottom:4px;
+  border-bottom:1px solid var(--line2);
+}
+.dleg .dot,.dli .dot{width:8px;height:8px;border-radius:2px;flex:none}
+.dleg b,.dli b{margin-inline-start:auto;color:var(--ink);font-variant-numeric:tabular-nums}
+
+/* Brush toggle button */
+.brush-toggle{display:none}
+.brush-toggle.on{background:var(--accent-soft);border-color:#93C5FD;color:var(--accent-ink)}
+@media (hover:none) and (pointer:coarse){
+  .brush-toggle{display:inline-flex}
+}
+
+/* Legend Dots */
+.lg{display:inline-flex;align-items:center;gap:5px;font-size:10px;color:var(--ink2)}
+.lg i{width:8px;height:8px;border-radius:2px;display:inline-block}
